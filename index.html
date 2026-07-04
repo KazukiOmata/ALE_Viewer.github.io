@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALE Preview — Avid Log Exchange Viewer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>ALE Preview <span class="sub">Avid Log Exchange Viewer</span></h1>
+  <div class="toolbar">
+    <div class="ctrl-group">
+      <label for="encodingSel">文字コード</label>
+      <select class="ctrl" id="encodingSel">
+        <option value="auto" selected>自動判定</option>
+        <option value="utf-8">UTF-8</option>
+        <option value="shift_jis">Shift_JIS</option>
+        <option value="euc-jp">EUC-JP</option>
+        <option value="iso-2022-jp">ISO-2022-JP</option>
+        <option value="utf-16le">UTF-16 LE</option>
+        <option value="utf-16be">UTF-16 BE</option>
+        <option value="windows-1252">Windows-1252</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="delimSel">区切り</label>
+      <select class="ctrl" id="delimSel">
+        <option value="auto" selected>自動 (ヘッダー準拠)</option>
+        <option value="TABS">タブ</option>
+        <option value="COMMA">カンマ ,</option>
+        <option value="SEMICOLON">セミコロン ;</option>
+        <option value="PIPE">パイプ |</option>
+      </select>
+    </div>
+    <input type="text" class="search hidden" id="search" placeholder="全カラムを検索…">
+    <div class="toggle-group hidden" id="viewToggle">
+      <button data-view="table" class="active">テーブル</button>
+      <button data-view="raw">Raw</button>
+    </div>
+    <button class="btn hidden" id="colsBtn">カラム表示</button>
+    <button class="btn hidden" id="exportBtn">CSV出力</button>
+    <label class="btn primary" for="fileInput">ファイルを開く</label>
+    <input type="file" id="fileInput" accept=".ale,.txt,.csv">
+  </div>
+</header>
+
+<main>
+  <div class="drop-zone" id="dropZone">
+    <div class="big">⬇</div>
+    <h2>ALEファイルをドロップ</h2>
+    <p>または <span class="link" id="browseLink">ファイルを選択</span></p>
+    <p style="margin-top:16px; font-size:12px;">.ale / .txt / .csv 形式に対応。ファイルはブラウザ内でのみ処理され、外部送信されません。</p>
+    <p style="font-size:12px;">文字化けする場合は右上の「文字コード」を切り替えてください。</p>
+  </div>
+
+  <div id="viewer" class="hidden" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+    <div class="meta-bar" id="metaBar"></div>
+    <div class="header-section" id="headerSection"></div>
+    <div class="table-wrap" id="tableWrap">
+      <table id="dataTable">
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="no-results hidden" id="noResults">一致する行がありません</div>
+    </div>
+    <div class="table-wrap hidden" id="rawWrap" style="padding:16px;">
+      <pre id="rawContent" style="margin:0; font-family:'SF Mono',Menlo,Consolas,monospace; font-size:12.5px; color:var(--muted); white-space:pre;"></pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span id="fileInfo">ALEファイルが選択されていません</span>
+  <span>ローカル処理・アップロードなし</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
